@@ -1,0 +1,77 @@
+/**
+ * Canonical realistic sample templates shared across HomePage & WorkspacePage.
+ * Every template exercises a distinct ambiguity & risk profile.
+ */
+export const SAMPLE_TEMPLATES = [
+  {
+    id: 'vague-website',
+    shortLabel: 'Vague Website',
+    title: 'Vague Website Request',
+    channel: 'Slack DM',
+    expectedRisk: 'HIGH',
+    expectedScore: 88,
+    summary: 'Classic 5-word client message hiding 3 missing core fields and 2 subjective terms.',
+    text: 'Build a modern website quickly.',
+    previewPills: [
+      { label: 'Deliverable: Website', status: 'CONFIRMED', quote: 'website' },
+      { label: 'Design: Modern aesthetic', status: 'UNCLEAR', quote: 'modern website' },
+      { label: 'Deadline: Quickly', status: 'UNCLEAR', quote: 'quickly' },
+      { label: 'Page/Feature Scope', status: 'MISSING', quote: null },
+      { label: 'Budget Range', status: 'MISSING', quote: null },
+      { label: 'Content Owner', status: 'MISSING', quote: null },
+    ],
+  },
+  {
+    id: 'mobile-mvp',
+    shortLabel: 'Mobile App MVP',
+    title: 'Mobile App MVP Chat',
+    channel: 'WhatsApp',
+    expectedRisk: 'HIGH',
+    expectedScore: 85,
+    summary: 'Founder chat asking for a booking app with login ASAP, no budget or copy owner.',
+    text: 'Hey team! Can you build a simple, user-friendly mobile app MVP for salon booking with login and notifications ASAP? Need it to feel clean and modern.',
+    previewPills: [
+      { label: 'Deliverable: Mobile App', status: 'CONFIRMED', quote: 'mobile app' },
+      { label: 'Features: Login', status: 'CONFIRMED', quote: 'login' },
+      { label: 'Timeline: ASAP', status: 'UNCLEAR', quote: 'ASAP' },
+      { label: 'UX: Simple, user-friendly', status: 'UNCLEAR', quote: 'simple, user-friendly' },
+      { label: 'Budget Range', status: 'MISSING', quote: null },
+      { label: 'Content Owner', status: 'MISSING', quote: null },
+    ],
+  },
+  {
+    id: 'ecommerce-email',
+    shortLabel: 'E-Commerce Email',
+    title: 'E-Commerce Redesign Email',
+    channel: 'Email',
+    expectedRisk: 'HIGH',
+    expectedScore: 69,
+    summary: 'Store owner requesting a sleek redesign with Stripe billing and affordable budget cues.',
+    text: 'Hi, we need a sleek e-commerce platform redesign with Stripe billing, checkout, and user accounts. Our budget is affordable and we hope to launch soon.',
+    previewPills: [
+      { label: 'Deliverable: E-Commerce', status: 'CONFIRMED', quote: 'e-commerce platform' },
+      { label: 'Scope: Stripe & Checkout', status: 'CONFIRMED', quote: 'Stripe billing' },
+      { label: 'Budget: Affordable', status: 'UNCLEAR', quote: 'affordable' },
+      { label: 'Deadline: Soon', status: 'UNCLEAR', quote: 'soon' },
+      { label: 'Design: Sleek style', status: 'UNCLEAR', quote: 'sleek' },
+      { label: 'Content Owner', status: 'MISSING', quote: null },
+    ],
+  },
+  {
+    id: 'complete-spec',
+    shortLabel: 'Complete Spec',
+    title: 'Complete Website Specification',
+    channel: 'Client Brief',
+    expectedRisk: 'LOW',
+    expectedScore: 0,
+    summary: 'Fully scoped 5-page brief with tech stack, hard deadline, fixed budget, and asset owner.',
+    text: 'Build a 5-page marketing website (Home, Features, Pricing, About, Contact) using React and Tailwind CSS with a contact form, newsletter signup, and blog CMS. Hard launch deadline is July 15, 2027. Approved fixed budget is $4,500. Our marketing team (Sarah Chen) will provide all final copywriting, logos, and photography by June 20, 2027. Include GA4 analytics setup and mobile responsiveness tested on iOS Safari and Chrome.',
+    previewPills: [
+      { label: 'Deliverable: 5-Page Website', status: 'CONFIRMED', quote: '5-page marketing website' },
+      { label: 'Page/Feature Scope', status: 'CONFIRMED', quote: 'contact form, newsletter signup' },
+      { label: 'Deadline: July 15, 2027', status: 'CONFIRMED', quote: 'July 15, 2027' },
+      { label: 'Budget: $4,500', status: 'CONFIRMED', quote: '$4,500' },
+      { label: 'Content Owner: Sarah Chen', status: 'CONFIRMED', quote: 'marketing team (Sarah Chen)' },
+    ],
+  },
+];

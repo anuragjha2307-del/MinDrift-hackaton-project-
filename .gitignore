@@ -1,0 +1,17 @@
+# Secrets & local env
+.env
+backend/.env
+frontend/.env
+
+# Local SQLite database for FR-10 magic links
+backend/data/
+*.db
+
+# Build / cache artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+.coverage
+

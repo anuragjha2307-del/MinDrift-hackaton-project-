@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    background-color: #fafafa;
+    color: #0f172a;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+.br-hero-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.07) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.br-fade-up {
+  animation: br-fade-up 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.br-fade-up-delay {
+  animation: br-fade-up 580ms 80ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes br-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Native <dialog> backdrop and crisp enter animation */
+dialog.br-modal {
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  max-width: min(48rem, calc(100vw - 2rem));
+  width: 100%;
+  overflow: visible;
+}
+
+dialog.br-modal::backdrop {
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(6px);
+}
+
+dialog.br-modal[open] {
+  animation: br-modal-in 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes br-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tooltip reveal on hover and keyboard focus (placed cleanly below trigger) */
+.br-tooltip-trigger .br-tooltip-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+}
+
+.br-tooltip-trigger:hover .br-tooltip-panel,
+.br-tooltip-trigger:focus-within .br-tooltip-panel,
+.br-tooltip-trigger:focus .br-tooltip-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
